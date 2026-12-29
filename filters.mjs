@@ -1,3 +1,6 @@
+const routineStreamTitles = new Set(['SHOWROOM配信', 'SHOWROOM配信（ラジオ）', 'TikTok配信']);
+export const isRoutineStream = event => routineStreamTitles.has(event.title);
+
 export const genres = e => [...new Set([e.kind, ...(e.genres || [])])];
 export function timeBand(e) {
   const time = e.start || e.performance_start;
